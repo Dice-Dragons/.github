@@ -16,7 +16,7 @@ Die **[DD] RPG Suite (`cv6/RPG`)** bildet die zentrale Plattform für Tabletop- 
 | **Basis & Infrastruktur** | **[DD] - Core Library** | `cv6/Core` | Kostenlos | `1.6.4` | Gemeinsame UI-Komponenten, Icon-Picker, Vergleichsoperatoren & Basis-Helper |
 | **Basis & Infrastruktur** | **[DD] RPG Suite** | `cv6/RPG` | RPG Suite (Kostenlos) | `1.0.0 Beta 3` | Zentrale Genres, Verlage (Publishers), Kampagnen-Content-Bridge & RPG-Dashboard |
 | **Basis & Infrastruktur** | **[DD] Custom Fields Extension** | `cv6/CustomFields` | Kostenlos | `1.9.0 Release Candidate 2` | Erweiterte Zusatzfelder, Formel-Berechnungen, Feld-Abhängigkeiten & EntityChooser |
-| **Kern-Modul** | **[DD] Character Database** | `cv6/CharEdit` | **RPG Suite Plus** | `1.2.0 Release Candidate 6` | Charakterbögen, Settings, Archetypen, Fähigkeiten, Zauber & Kampagnen |
+| **Kern-Modul** | **[DD] Character Database** | `cv6/CharEdit` | **RPG Suite Plus** | `1.2.0 Release Candidate 8` | Charakterbögen, Settings, Archetypen, Fähigkeiten, Zauber & Kampagnen |
 | **Kern-Modul** | **[DD] Dice Roller** | `cv6/DiceRoller` | RPG Suite (Kostenlos) | `2.8.1` | Würfel-Engine, Regel-Pipelines, Wiresets, visuelle Würfel-Sets & Charakterbogen-Würfeltrigger |
 | **Kern-Modul** | **[DD] BattleMap Generator** | `cv6/BattleMaps` | **RPG Suite Plus** | `1.0.0 Beta 1` | Prozeduraler Dungeon- & Gebäude-Generator, interaktiver Viewer & Karten-Galerie |
 | **Kern-Modul** | **[DD] Handout Generator** | `cv6/Handout` | RPG Suite (Kostenlos) | `2.0.0 Beta 1` | In-Game-Briefe, Pergamente & geteilte Kampagnen-Handouts |
@@ -40,7 +40,7 @@ Die **[DD] RPG Suite (`cv6/RPG`)** bildet die zentrale Plattform für Tabletop- 
 | **[DD] Avatar Style Chooser** | **Premium** | `1.0.0 Beta 1` | `^1.3.1` | [Forum](https://forum.dice-dragons.de/forum/avatar-styles/) |
 | **[DD] BattleMap Generator** | **RPG Suite Plus** | `1.0.0 Beta 1` | `^1.6.3 + RPG` | [Forum](https://forum.dice-dragons.de/forum/battle-map-generator/) |
 | **[DD] Bump** | Kostenlos | `1.0.0` | `-` | [Forum](https://forum.dice-dragons.de/forum/bump/) |
-| **[DD] Character Database** | **RPG Suite Plus** | `1.2.0 Release Candidate 6` | `^1.6.3 + CustomFields, RPG` | [Forum](https://forum.dice-dragons.de/forum/character/) |
+| **[DD] Character Database** | **RPG Suite Plus** | `1.2.0 Release Candidate 8` | `^1.6.4 + CustomFields, RPG` | [Forum](https://forum.dice-dragons.de/forum/character/) |
 | **[DD] Custom Fields Extension** | Kostenlos | `1.9.0 Release Candidate 2` | `^1.6.3` | [Forum](https://forum.dice-dragons.de/forum/custom-fields/) |
 | **[DD] Dice Roller** | RPG Suite (Kostenlos) | `2.8.1` | `^1.6.1` | [Forum](https://forum.dice-dragons.de/forum/dice-roller/) |
 | **[DD] Discord Hook Enhancements** | Kostenlos | `1.0.0` | `-` | - |
