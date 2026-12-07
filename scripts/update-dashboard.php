@@ -90,7 +90,11 @@ echo "Scanning for XenForo add-ons...\n\n";
 
 foreach ($repos as $r) {
     $repoName = $r['name'];
-    if (in_array($repoName, $excludeRepos, true) || str_starts_with($repoName, 'zzz')) {
+    if (
+        in_array($repoName, $excludeRepos, true)
+        || str_starts_with($repoName, 'zzz')
+        || str_starts_with(strtolower($repoName), '3d')
+    ) {
         continue;
     }
 
