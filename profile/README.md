@@ -16,7 +16,7 @@ This organization hosts and maintains the official XenForo 2.3+ add-on suite dev
 | **Foundation** | **[DD] - Core Library** | `cv6/Core` | Free | `1.6.4` | Shared UI components, icon chooser, operators, and base helpers |
 | **Foundation** | **[DD] RPG Suite** | `cv6/RPG` | RPG Suite (Free) | `1.0.0 Beta 3` | Central genres, publishers, campaign content bridge, and RPG dashboard |
 | **Foundation** | **[DD] Custom Fields Extension** | `cv6/CustomFields` | Free | `1.9.0 Release Candidate 2` | Extended custom field types, calculations, dependencies, and EntityChooser |
-| **Core Module** | **[DD] Character Database** | `cv6/CharEdit` | **RPG Suite Plus** | `1.2.0 Release Candidate 8` | Character sheets, settings, archetypes, abilities, spells, and campaigns |
+| **Core Module** | **[DD] Character Database** | `cv6/CharEdit` | **RPG Suite Plus** | `1.2.0 Release Candidate 9` | Character sheets, settings, archetypes, abilities, spells, and campaigns |
 | **Core Module** | **[DD] Dice Roller** | `cv6/DiceRoller` | RPG Suite (Free) | `2.8.1` | Dice rolling engine, rule pipelines, wiresets, visual dice sets, and character sheet roll triggers |
 | **Core Module** | **[DD] BattleMap Generator** | `cv6/BattleMaps` | **RPG Suite Plus** | `1.0.0 Beta 1` | Procedural dungeon & building generator, interactive viewer, and map gallery |
 | **Core Module** | **[DD] Handout Generator** | `cv6/Handout` | RPG Suite (Free) | `2.0.0 Beta 1` | In-game letters, parchments, and shared campaign handouts |
@@ -40,7 +40,7 @@ Overview of all 25 active add-ons in the suite:
 | **[DD] Avatar Style Chooser** | **Premium** | `1.0.0 Beta 1` | `^1.3.1` | [Forum](https://forum.dice-dragons.de/forum/avatar-styles/) |
 | **[DD] BattleMap Generator** | **RPG Suite Plus** | `1.0.0 Beta 1` | `^1.6.3 + RPG` | [Forum](https://forum.dice-dragons.de/forum/battle-map-generator/) |
 | **[DD] Bump** | Free | `1.0.0` | `-` | [Forum](https://forum.dice-dragons.de/forum/bump/) |
-| **[DD] Character Database** | **RPG Suite Plus** | `1.2.0 Release Candidate 8` | `^1.6.4 + CustomFields, RPG` | [Forum](https://forum.dice-dragons.de/forum/character/) |
+| **[DD] Character Database** | **RPG Suite Plus** | `1.2.0 Release Candidate 9` | `^1.6.4 + CustomFields, RPG` | [Forum](https://forum.dice-dragons.de/forum/character/) |
 | **[DD] Custom Fields Extension** | Free | `1.9.0 Release Candidate 2` | `^1.6.3` | [Forum](https://forum.dice-dragons.de/forum/custom-fields/) |
 | **[DD] Dice Roller** | RPG Suite (Free) | `2.8.1` | `^1.6.1` | [Forum](https://forum.dice-dragons.de/forum/dice-roller/) |
 | **[DD] Discord Hook Enhancements** | Free | `1.0.0` | `-` | - |
