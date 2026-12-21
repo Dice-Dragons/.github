@@ -20,6 +20,7 @@ Die **[DD] RPG Suite (`cv6/RPG`)** bildet die zentrale Plattform für Tabletop- 
 | **Kern-Modul** | **[DD] Dice Roller** | `cv6/DiceRoller` | RPG Suite (Kostenlos) | `2.8.1` | Würfel-Engine, Regel-Pipelines, Wiresets, visuelle Würfel-Sets & Charakterbogen-Würfeltrigger |
 | **Kern-Modul** | **[DD] BattleMap Generator** | `cv6/BattleMaps` | **RPG Suite Plus** | `1.0.0 Beta 1` | Prozeduraler Dungeon- & Gebäude-Generator, interaktiver Viewer & Karten-Galerie |
 | **Kern-Modul** | **[DD] Handout Generator** | `cv6/Handout` | RPG Suite (Kostenlos) | `2.0.0 Beta 1` | In-Game-Briefe, Pergamente & geteilte Kampagnen-Handouts |
+| **Kern-Modul** | **[DD] Scene Board** | `cv6/SceneBoard` | **RPG Suite Plus** | `1.0.0 Beta 1` | Echtzeit-Bilder-, Handout- & Ambiente-Audio-Dispatcher mit SL-Konsole, Medienbibliothek & Gäste-Lobby |
 | **Empfohlene Erweiterung** | **[DD] Font Manager** | `cv6/FontManager` | Kostenlos | `1.0.0 Release Candidate 2` | Web- & RPG-Schriftarten für Handout-Layouts, Charakterbögen & Würfel-Sets |
 | **Empfohlene Erweiterung** | **[DD] Timeline** | `cv6/Timeline` | Kostenlos | `1.0.0 Release Candidate 3` | Interaktive Zeitleisten & Chroniken für RPG-Kampagnen und Spielwelten |
 | **Empfohlene Erweiterung** | **[DD] Prefix Tools** | `cv6/Prefix` | Kostenlos | `1.3.8` | Gestylte Badges & Präfix-Verwaltung für RPG-Setting-Editionen |
@@ -53,7 +54,7 @@ Die **[DD] RPG Suite (`cv6/RPG`)** bildet die zentrale Plattform für Tabletop- 
 | **[DD] Launchpad** | Kostenlos | `1.0.0 Release Candidate 1` | `^1.6.3` | [Forum](https://forum.dice-dragons.de/) |
 | **[DD] License** | Kostenlos | `1.1.1` | `^1.6.2` | [Forum](https://forum.dice-dragons.de/forum/license-checker/) |
 | **[DD] MCP Server** | Kostenlos | `1.0.0 Beta 1` | `-` | [Forum](https://forum.dice-dragons.de/forum/mcp-server/) |
-| **[DD] Node Icons & Tools** | Kostenlos | `1.5.12` | `^1.6.3` | [Forum](https://forum.dice-dragons.de/forum/node-icon/) |
+| **[DD] Node Icons & Tools** | Kostenlos | `1.6.1` | `^1.6.4` | [Forum](https://forum.dice-dragons.de/forum/node-icon/) |
 | **[DD] Notebook** | Kostenlos | `1.1.0 Release Candidate 1` | `^1.4.2` | - |
 | **[DD] Notice Countdown** | Kostenlos | `1.0.4` | `^1.4.2` | [Forum](https://forum.dice-dragons.de/forum/notice-countdown/) |
 | **[DD] Prefix Tools** | Kostenlos | `1.3.8` | `^1.6.3` | [Forum](https://forum.dice-dragons.de/forum/prefix-tools/) |

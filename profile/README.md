@@ -20,6 +20,7 @@ This organization hosts and maintains the official XenForo 2.3+ add-on suite dev
 | **Core Module** | **[DD] Dice Roller** | `cv6/DiceRoller` | RPG Suite (Free) | `2.8.1` | Dice rolling engine, rule pipelines, wiresets, visual dice sets, and character sheet roll triggers |
 | **Core Module** | **[DD] BattleMap Generator** | `cv6/BattleMaps` | **RPG Suite Plus** | `1.0.0 Beta 1` | Procedural dungeon & building generator, interactive viewer, and map gallery |
 | **Core Module** | **[DD] Handout Generator** | `cv6/Handout` | RPG Suite (Free) | `2.0.0 Beta 1` | In-game letters, parchments, and shared campaign handouts |
+| **Core Module** | **[DD] Scene Board** | `cv6/SceneBoard` | **RPG Suite Plus** | `1.0.0 Beta 1` | Real-time RPG image, handout, and ambience audio dispatcher with GM console, media library, and guest lobby |
 | **Recommended Add-on** | **[DD] Font Manager** | `cv6/FontManager` | Free | `1.0.0 Release Candidate 2` | Custom web & RPG fonts for handout layouts, character sheets, and dice sets |
 | **Recommended Add-on** | **[DD] Timeline** | `cv6/Timeline` | Free | `1.0.0 Release Candidate 3` | Interactive timelines and chronicles for RPG campaigns and worlds |
 | **Recommended Add-on** | **[DD] Prefix Tools** | `cv6/Prefix` | Free | `1.3.8` | Styled badges and prefix management for RPG setting editions |
@@ -53,7 +54,7 @@ Overview of all 25 active add-ons in the suite:
 | **[DD] Launchpad** | Free | `1.0.0 Release Candidate 1` | `^1.6.3` | [Forum](https://forum.dice-dragons.de/) |
 | **[DD] License** | Free | `1.1.1` | `^1.6.2` | [Forum](https://forum.dice-dragons.de/forum/license-checker/) |
 | **[DD] MCP Server** | Free | `1.0.0 Beta 1` | `-` | [Forum](https://forum.dice-dragons.de/forum/mcp-server/) |
-| **[DD] Node Icons & Tools** | Free | `1.5.12` | `^1.6.3` | [Forum](https://forum.dice-dragons.de/forum/node-icon/) |
+| **[DD] Node Icons & Tools** | Free | `1.6.1` | `^1.6.4` | [Forum](https://forum.dice-dragons.de/forum/node-icon/) |
 | **[DD] Notebook** | Free | `1.1.0 Release Candidate 1` | `^1.4.2` | - |
 | **[DD] Notice Countdown** | Free | `1.0.4` | `^1.4.2` | [Forum](https://forum.dice-dragons.de/forum/notice-countdown/) |
 | **[DD] Prefix Tools** | Free | `1.3.8` | `^1.6.3` | [Forum](https://forum.dice-dragons.de/forum/prefix-tools/) |
