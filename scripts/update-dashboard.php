@@ -62,6 +62,7 @@ $defaultTierMap = [
     'Handout' => 'rpg-suite',
     'BattleMaps' => 'rpg-suite-plus',
     'CharEdit' => 'rpg-suite-plus',
+    'SceneBoard' => 'rpg-suite-plus',
 ];
 
 function formatDashboardTier(string $tier, string $lang): string
@@ -305,6 +306,15 @@ $rpgCatalog = [
         'role_de' => 'Kern-Modul',
         'desc_en' => 'In-game letters, parchments, and shared campaign handouts',
         'desc_de' => 'In-Game-Briefe, Pergamente & geteilte Kampagnen-Handouts',
+    ],
+    [
+        'repo' => 'SceneBoard',
+        'default_title' => '[DD] Scene Board',
+        'addon_id' => 'cv6/SceneBoard',
+        'role_en' => 'Core Module',
+        'role_de' => 'Kern-Modul',
+        'desc_en' => 'Real-time RPG image, handout, and ambience audio dispatcher with GM console, media library, and guest lobby',
+        'desc_de' => 'Echtzeit-Bilder-, Handout- & Ambiente-Audio-Dispatcher mit SL-Konsole, Medienbibliothek & Gäste-Lobby',
     ],
     [
         'repo' => 'FontManager',
