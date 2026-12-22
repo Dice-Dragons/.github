@@ -373,6 +373,17 @@
         "tier": "free",
         "published": true
     },
+    "cv6/SceneBoard": {
+        "addon_id": "cv6/SceneBoard",
+        "repo": "SceneBoard",
+        "title": "[DD] Scene Board",
+        "version_id": 1000031,
+        "version_string": "1.0.0 Beta 1",
+        "faq_url": "https://forum.dice-dragons.de/downloads/",
+        "support_url": "https://forum.dice-dragons.de/forum/",
+        "tier": "rpg-suite-plus",
+        "published": false
+    },
     "cv6/Shop": {
         "addon_id": "cv6/Shop",
         "repo": "Shop",
