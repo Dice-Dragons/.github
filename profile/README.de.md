@@ -13,7 +13,7 @@ Die **[DD] RPG Suite (`cv6/RPG`)** bildet die zentrale Plattform für Tabletop- 
 
 | Bereich | Add-on | ID | Edition | Version | Funktion innerhalb der RPG Suite |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Basis & Infrastruktur** | **[DD] - Core Library** | `cv6/Core` | Kostenlos | `1.6.4` | Gemeinsame UI-Komponenten, Icon-Picker, Vergleichsoperatoren & Basis-Helper |
+| **Basis & Infrastruktur** | **[DD] - Core Library** | `cv6/Core` | Kostenlos | `1.7.0` | Gemeinsame UI-Komponenten, Icon-Picker, Vergleichsoperatoren & Basis-Helper |
 | **Basis & Infrastruktur** | **[DD] RPG Suite** | `cv6/RPG` | RPG Suite (Kostenlos) | `1.0.0 Beta 3` | Zentrale Genres, Verlage (Publishers), Kampagnen-Content-Bridge & RPG-Dashboard |
 | **Basis & Infrastruktur** | **[DD] Custom Fields Extension** | `cv6/CustomFields` | Kostenlos | `1.9.0 Release Candidate 2` | Erweiterte Zusatzfelder, Formel-Berechnungen, Feld-Abhängigkeiten & EntityChooser |
 | **Kern-Modul** | **[DD] Character Database** | `cv6/CharEdit` | **RPG Suite Plus** | `1.2.0 Release Candidate 9` | Charakterbögen, Settings, Archetypen, Fähigkeiten, Zauber & Kampagnen |
@@ -35,7 +35,7 @@ Die **[DD] RPG Suite (`cv6/RPG`)** bildet die zentrale Plattform für Tabletop- 
 
 | Add-on | Edition | Version | Abhängigkeiten | Support |
 | :--- | :--- | :--- | :--- | :--- |
-| **[DD] - Core Library** | Kostenlos | `1.6.4` | `-` | [Forum](https://forum.dice-dragons.de/forum/core/) |
+| **[DD] - Core Library** | Kostenlos | `1.7.0` | `-` | [Forum](https://forum.dice-dragons.de/forum/core/) |
 | **[DD] RPG Suite** | RPG Suite (Kostenlos) | `1.0.0 Beta 3` | `^1.6.3` | [Forum](https://forum.dice-dragons.de/forum/rpg-suite/) |
 | **[DD] Admin Tools** | Kostenlos | `2.5.1` | `^1.5.1` | [Forum](https://forum.dice-dragons.de/forum/admin-tools/) |
 | **[DD] Avatar Style Chooser** | **Premium** | `1.0.0 Beta 1` | `^1.3.1` | [Forum](https://forum.dice-dragons.de/forum/avatar-styles/) |
