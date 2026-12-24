@@ -95,6 +95,7 @@ foreach ($repos as $r) {
         in_array($repoName, $excludeRepos, true)
         || str_starts_with($repoName, 'zzz')
         || str_starts_with(strtolower($repoName), '3d')
+        || str_starts_with(strtoupper($repoName), 'INT-')
     ) {
         continue;
     }
