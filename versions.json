@@ -395,6 +395,17 @@
         "tier": "free",
         "published": false
     },
+    "cv6/SocialPoster": {
+        "addon_id": "cv6/SocialPoster",
+        "repo": "SocialPoster",
+        "title": "[DD] Social Poster",
+        "version_id": 1000031,
+        "version_string": "1.0.0 Beta 1",
+        "faq_url": "https://forum.dice-dragons.de/downloads/",
+        "support_url": "https://forum.dice-dragons.de/forum/",
+        "tier": "free",
+        "published": false
+    },
     "cv6/Timeline": {
         "addon_id": "cv6/Timeline",
         "repo": "TimeLine",
