@@ -31,7 +31,7 @@ Die **[DD] RPG Suite (`cv6/RPG`)** bildet die zentrale Plattform für Tabletop- 
 
 ## 📊 Live Suite-Dashboard
 
-Übersicht aller 25 aktiven Add-ons der Suite:
+Übersicht aller 26 aktiven Add-ons der Suite:
 
 | Add-on | Edition | Version | Abhängigkeiten | Support |
 | :--- | :--- | :--- | :--- | :--- |
@@ -59,6 +59,7 @@ Die **[DD] RPG Suite (`cv6/RPG`)** bildet die zentrale Plattform für Tabletop- 
 | **[DD] Notice Countdown** | Kostenlos | `1.0.4` | `^1.4.2` | [Forum](https://forum.dice-dragons.de/forum/notice-countdown/) |
 | **[DD] Prefix Tools** | Kostenlos | `1.3.8` | `^1.6.3` | [Forum](https://forum.dice-dragons.de/forum/prefix-tools/) |
 | **[DD] Resource Gallery** | Kostenlos | `1.1.0 Release Candidate 2` | `^1.6.3 + CustomFields, XFRM` | [Forum](https://forum.dice-dragons.de/forum/resource-gallery/) |
+| **[DD] Social Poster** | Kostenlos | `1.0.0 Beta 1` | `^1.7.0` | [Forum](https://forum.dice-dragons.de/forum/) |
 | **[DD] Timeline** | Kostenlos | `1.0.1` | `^1.6.3` | [Forum](https://forum.dice-dragons.de/forum/) |
 
 

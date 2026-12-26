@@ -404,7 +404,7 @@
         "faq_url": "https://forum.dice-dragons.de/downloads/",
         "support_url": "https://forum.dice-dragons.de/forum/",
         "tier": "free",
-        "published": false
+        "published": true
     },
     "cv6/Timeline": {
         "addon_id": "cv6/Timeline",
