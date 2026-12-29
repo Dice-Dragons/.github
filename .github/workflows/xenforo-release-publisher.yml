@@ -175,7 +175,7 @@ jobs:
               RPG|DiceRoller|Handout)
                 DD_TIER="rpg-suite"
                 ;;
-              BattleMaps|CharEdit)
+              BattleMaps|CharEdit|SceneBoard)
                 DD_TIER="rpg-suite-plus"
                 ;;
               *)
@@ -419,6 +419,116 @@ jobs:
             done < <(jq -r '.repositories[]?.url // empty' ./composer.json 2>/dev/null | tr -d '\r')
           fi
 
+          # 3e. Build XFRM Resource Tags (Additive + selective removal of 'xenforo 2.3' on XF 2.4+ only add-ons)
+          DESIRED_TAGS=()
+          REMOVE_CANDIDATES=()
+          add_desired_tag() {
+            local raw="$1"
+            local clean
+            clean=$(echo "$raw" | tr '[:upper:]' '[:lower:]' | sed -E 's/^[[:space:]]+|[[:space:]]+$//g')
+            if [ -z "$clean" ]; then
+              return
+            fi
+            for existing in "${DESIRED_TAGS[@]}"; do
+              if [ "$existing" = "$clean" ]; then
+                return
+              fi
+            done
+            DESIRED_TAGS+=("$clean")
+          }
+
+          # Auto-derived XF platform version tag from addon.json require.XF
+          XF_REQ_ID=$(jq -r 'if (.require.XF | type) == "array" then (.require.XF[0] // 0) elif (.require.XF | type) == "number" then .require.XF else 0 end' "$ADDON_JSON" 2>/dev/null | tr -d '\r\n')
+          if ! [[ "$XF_REQ_ID" =~ ^[0-9]+$ ]]; then
+            XF_REQ_ID=0
+          fi
+          if [ "$XF_REQ_ID" -ge 2040000 ]; then
+            add_desired_tag "xenforo 2.4"
+            REMOVE_CANDIDATES+=("xenforo 2.3")
+          elif [ "$XF_REQ_ID" -ge 2030000 ]; then
+            add_desired_tag "xenforo 2.3"
+          fi
+
+          # Auto-derived edition/tier tags (rpg-suite-plus intentionally excludes 'premium')
+          case "$DD_TIER" in
+            premium)
+              add_desired_tag "premium"
+              ;;
+            rpg-suite)
+              add_desired_tag "rpg"
+              add_desired_tag "rpg suite"
+              ;;
+            rpg-suite-plus)
+              add_desired_tag "rpg"
+              add_desired_tag "rpg suite"
+              add_desired_tag "rpg suite plus"
+              ;;
+          esac
+
+          # Auto-derived official XenForo add-on requirements
+          if jq -e '.require.XFRM != null' "$ADDON_JSON" >/dev/null 2>&1; then
+            add_desired_tag "xfrm"
+          fi
+          if jq -e '.require.XFES != null' "$ADDON_JSON" >/dev/null 2>&1; then
+            add_desired_tag "elasticsearch"
+          fi
+
+          # Curated keywords from composer.json
+          if [ -f "./composer.json" ]; then
+            while IFS= read -r kw; do
+              add_desired_tag "$kw"
+            done < <(jq -r '.keywords[]? // empty' ./composer.json 2>/dev/null | tr -d '\r')
+          fi
+
+          # Compare against existing tags on the live XFRM resource (additive; remove only obsolete XF version tags)
+          EXISTING_TAGS=()
+          if [ -n "$RESOURCE_RESP" ]; then
+            while IFS= read -r etag; do
+              etag_clean=$(echo "$etag" | tr '[:upper:]' '[:lower:]' | sed -E 's/^[[:space:]]+|[[:space:]]+$//g')
+              if [ -n "$etag_clean" ]; then
+                EXISTING_TAGS+=("$etag_clean")
+              fi
+            done < <(echo "$RESOURCE_RESP" | jq -r '.resource.tags[]? // empty' 2>/dev/null | tr -d '\r')
+          fi
+
+          ADD_TAGS=()
+          for dtag in "${DESIRED_TAGS[@]}"; do
+            found=false
+            for etag in "${EXISTING_TAGS[@]}"; do
+              if [ "$etag" = "$dtag" ]; then
+                found=true
+                break
+              fi
+            done
+            if [ "$found" = "false" ]; then
+              ADD_TAGS+=("$dtag")
+            fi
+          done
+
+          FINAL_REMOVE_TAGS=()
+          for rtag in "${REMOVE_CANDIDATES[@]}"; do
+            still_desired=false
+            for dtag in "${DESIRED_TAGS[@]}"; do
+              if [ "$dtag" = "$rtag" ]; then
+                still_desired=true
+                break
+              fi
+            done
+            if [ "$still_desired" = "true" ]; then
+              continue
+            fi
+            present_live=false
+            for etag in "${EXISTING_TAGS[@]}"; do
+              if [ "$etag" = "$rtag" ]; then
+                present_live=true
+                break
+              fi
+            done
+            if [ "$present_live" = "true" ]; then
+              FINAL_REMOVE_TAGS+=("$rtag")
+            fi
+          done
+
           ZIP_FILE="$ZIP_FILE_PATH"
 
           # Dry Run Check
@@ -435,6 +545,8 @@ jobs:
             echo "Description File (EN):  ${README_FILE:-none}"
             echo "Custom Field [german]:  ${README_DE_FILE:-none}"
             echo "Requirements IDs:       ${REQUIRED_RESOURCE_IDS[*]:-none}"
+            echo "XFRM Add Tags:          ${ADD_TAGS[*]:-none}"
+            echo "XFRM Remove Tags:       ${FINAL_REMOVE_TAGS[*]:-none}"
             echo "New Screenshots:        ${#NEW_SCREENSHOTS[@]}"
             for s in "${NEW_SCREENSHOTS[@]}"; do
               echo "  + Screenshot:         $s"
@@ -602,6 +714,20 @@ jobs:
             echo "Associating total ${#FINAL_ATT_IDS[@]} screenshot(s) with resource ${RESOURCE_ID}..."
             for att_id in "${FINAL_ATT_IDS[@]}"; do
               RESOURCE_UPDATE_ARGS+=(-F "custom_fields[${SCREENSHOT_FIELD}][]=$att_id")
+            done
+          fi
+
+          if [ ${#ADD_TAGS[@]} -gt 0 ]; then
+            echo "Adding ${#ADD_TAGS[@]} XFRM tag(s): ${ADD_TAGS[*]}"
+            for tag_val in "${ADD_TAGS[@]}"; do
+              RESOURCE_UPDATE_ARGS+=(-F "add_tags[]=${tag_val}")
+            done
+          fi
+
+          if [ ${#FINAL_REMOVE_TAGS[@]} -gt 0 ]; then
+            echo "Removing ${#FINAL_REMOVE_TAGS[@]} obsolete XFRM tag(s): ${FINAL_REMOVE_TAGS[*]}"
+            for tag_val in "${FINAL_REMOVE_TAGS[@]}"; do
+              RESOURCE_UPDATE_ARGS+=(-F "remove_tags[]=${tag_val}")
             done
           fi
 
