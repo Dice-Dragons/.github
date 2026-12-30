@@ -178,10 +178,12 @@ jobs:
 
           RESOURCE_ID=$(echo "$FAQ_URL" | grep -oE '[0-9]+/?$' | tr -d '/')
 
-          # Parse dd-tier from composer.json (with repository name fallback)
+          # Parse dd-tier and optional xfcom-url from composer.json (with repository name fallback)
           DD_TIER=""
+          XFCOM_URL=""
           if [ -f "./composer.json" ]; then
             DD_TIER=$(jq -r '.extra["dd-tier"] // empty' "./composer.json" 2>/dev/null | tr -d '\r\n')
+            XFCOM_URL=$(jq -r '.extra["xfcom-url"] // empty' "./composer.json" 2>/dev/null | tr -d '\r\n' | sed -E 's/^[[:space:]]+|[[:space:]]+$//g')
           fi
           if [ -z "$DD_TIER" ]; then
             case "$REPO_NAME" in
@@ -580,6 +582,7 @@ jobs:
             echo "Aggregated Files:       ${#FOUND_FILES[@]}"
             echo "Description File (EN):  ${README_FILE:-none}"
             echo "Custom Field [german]:  ${README_DE_FILE:-none}"
+            echo "Custom Field [xfUrl]:   ${XFCOM_URL:-none}"
             echo "Requirements IDs:       ${REQUIRED_RESOURCE_IDS[*]:-none}"
             echo "XFRM Add Tags:          ${ADD_TAGS[*]:-none}"
             echo "XFRM Remove Tags:       ${FINAL_REMOVE_TAGS[*]:-none}"
@@ -734,6 +737,11 @@ jobs:
           if [ -n "$README_DE_FILE" ]; then
             echo "Adding German resource description from '$README_DE_FILE' to custom_fields[german]..."
             RESOURCE_UPDATE_ARGS+=(-F "custom_fields[german]=<${README_DE_FILE}")
+          fi
+
+          if [ -n "$XFCOM_URL" ]; then
+            echo "Syncing XenForo.com resource URL '$XFCOM_URL' to custom_fields[xfUrl]..."
+            RESOURCE_UPDATE_ARGS+=(-F "custom_fields[xfUrl]=${XFCOM_URL}")
           fi
 
           if [ ${#REQUIRED_RESOURCE_IDS[@]} -gt 0 ]; then
