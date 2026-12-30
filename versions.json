@@ -406,6 +406,17 @@
         "tier": "free",
         "published": true
     },
+    "cv6/SumUp": {
+        "addon_id": "cv6/SumUp",
+        "repo": "SumUp",
+        "title": "[DD] SumUp Payments",
+        "version_id": 1000050,
+        "version_string": "1.0.0 Beta",
+        "faq_url": "https://forum.dice-dragons.de/downloads/",
+        "support_url": "https://forum.dice-dragons.de/forum/",
+        "tier": "free",
+        "published": false
+    },
     "cv6/Timeline": {
         "addon_id": "cv6/Timeline",
         "repo": "TimeLine",
