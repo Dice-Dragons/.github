@@ -252,28 +252,6 @@
         "tier": "free",
         "published": false
     },
-    "cv6/Make": {
-        "addon_id": "cv6/Make",
-        "repo": "Make",
-        "title": "[DD] Make Connector",
-        "version_id": 1000170,
-        "version_string": "1.0.1",
-        "faq_url": "https://forum.dice-dragons.de/downloads/index.149/",
-        "support_url": "https://forum.dice-dragons.de/forum/make_com/",
-        "tier": "free",
-        "published": false
-    },
-    "cv6/MakeConnector": {
-        "addon_id": "cv6/MakeConnector",
-        "repo": "MakeConnector",
-        "title": "[DD] Make Connector",
-        "version_id": 1000035,
-        "version_string": "1.0.0 Beta 5",
-        "faq_url": "https://forum.dice-dragons.de/downloads/index.149/",
-        "support_url": "https://forum.dice-dragons.de/forum/make_com/",
-        "tier": "free",
-        "published": false
-    },
     "cv6/NavIcons": {
         "addon_id": "cv6/NavIcons",
         "repo": "NavIcons",
