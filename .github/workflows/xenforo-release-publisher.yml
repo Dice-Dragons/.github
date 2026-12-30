@@ -160,6 +160,22 @@ jobs:
           DESCRIPTION=$(jq -r '.description // empty' "$ADDON_JSON" | tr -d '\r\n')
           FAQ_URL=$(jq -r '.faq_url // empty' "$ADDON_JSON" | tr -d '\r\n')
           SUPPORT_URL=$(jq -r '.support_url // empty' "$ADDON_JSON" | tr -d '\r\n')
+
+          # Block release if faq_url or support_url are empty or still generic placeholders
+          URL_ERRORS=0
+          if ! [[ "$FAQ_URL" =~ ^https://forum\.dice-dragons\.de/downloads/[^/]+\.[0-9]+/?$ ]]; then
+            echo "::error::Invalid or placeholder addon.json faq_url: '${FAQ_URL:-<empty>}'. Must be a specific XFRM download URL (https://forum.dice-dragons.de/downloads/<slug>.<id>/)."
+            URL_ERRORS=1
+          fi
+          if ! [[ "$SUPPORT_URL" =~ ^https://forum\.dice-dragons\.de/(forum|forums)/[^/]+/?$ ]]; then
+            echo "::error::Invalid or placeholder addon.json support_url: '${SUPPORT_URL:-<empty>}'. Must point to a dedicated support forum (https://forum.dice-dragons.de/forum/<slug>/)."
+            URL_ERRORS=1
+          fi
+          if [ "$URL_ERRORS" -ne 0 ]; then
+            echo "::error::Release blocked because addon.json faq_url and/or support_url are still unset or generic default placeholders."
+            exit 1
+          fi
+
           RESOURCE_ID=$(echo "$FAQ_URL" | grep -oE '[0-9]+/?$' | tr -d '/')
 
           # Parse dd-tier from composer.json (with repository name fallback)
