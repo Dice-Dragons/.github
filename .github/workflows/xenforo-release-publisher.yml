@@ -411,28 +411,48 @@ jobs:
             echo "SUCCESS: Found German resource description file for custom_fields[german]: '$README_DE_FILE' ($(wc -c < "$README_DE_FILE") bytes)"
           fi
 
-          # 3d. Resolve Required Add-on Resource IDs from composer.json (for custom_fields[requirements])
+          # 3d. Resolve Required cv6/* Add-on Resource IDs from addon.json -> require via public versions.json (supports private repos)
+          CV6_DEP_IDS=()
+          while IFS= read -r dep_id; do
+            if [ -n "$dep_id" ] && [[ "$dep_id" == cv6/* ]] && [[ "$dep_id" != cv6/zzz* ]]; then
+              CV6_DEP_IDS+=("$dep_id")
+            fi
+          done < <(jq -r '.require // {} | keys[]' "$ADDON_JSON" 2>/dev/null | tr -d '\r')
+
           REQUIRED_RESOURCE_IDS=()
-          if [ -f "./composer.json" ]; then
-            while IFS= read -r repo_url; do
-              if [ -z "$repo_url" ]; then
-                continue
+          if [ ${#CV6_DEP_IDS[@]} -gt 0 ]; then
+            VERSIONS_CATALOG=$(curl -s -f -L "https://raw.githubusercontent.com/Dice-Dragons/.github/main/versions.json" 2>/dev/null || true)
+            for dep_id in "${CV6_DEP_IDS[@]}"; do
+              dep_faq_url=""
+              if [ -n "$VERSIONS_CATALOG" ]; then
+                dep_faq_url=$(echo "$VERSIONS_CATALOG" | jq -r --arg id "$dep_id" '.[$id].faq_url // empty' 2>/dev/null | tr -d '\r\n')
               fi
-              dep_owner_repo=$(echo "$repo_url" | sed -E 's#^https?://github\.com/##; s#\.git$##; s#/$##')
-              if [ -n "$dep_owner_repo" ]; then
-                dep_addon_json=$(curl -s -f -L "https://raw.githubusercontent.com/${dep_owner_repo}/main/addon.json" 2>/dev/null || gh api "repos/${dep_owner_repo}/contents/addon.json" --jq '.content' 2>/dev/null | base64 -d 2>/dev/null || true)
+              # Fallback: direct fetch from repo addon.json (public repos or org-token)
+              if [ -z "$dep_faq_url" ]; then
+                dep_repo="${dep_id#cv6/}"
+                dep_addon_json=$(curl -s -f -L "https://raw.githubusercontent.com/Dice-Dragons/${dep_repo}/main/addon.json" 2>/dev/null || gh api "repos/Dice-Dragons/${dep_repo}/contents/addon.json" --jq '.content' 2>/dev/null | base64 -d 2>/dev/null || true)
                 if [ -n "$dep_addon_json" ]; then
                   dep_faq_url=$(echo "$dep_addon_json" | jq -r '.faq_url // empty' 2>/dev/null | tr -d '\r\n')
-                  dep_res_id=$(echo "$dep_faq_url" | grep -oE '[0-9]+/?$' | tr -d '/' || true)
-                  if [ -n "$dep_res_id" ] && [[ "$dep_res_id" =~ ^[0-9]+$ ]]; then
-                    echo "SUCCESS: Resolved requirement '$dep_owner_repo' -> XFRM resource_id: $dep_res_id ($dep_faq_url)"
-                    REQUIRED_RESOURCE_IDS+=("$dep_res_id")
-                  else
-                    echo "Notice: Could not extract resource_id from faq_url ('$dep_faq_url') for '$dep_owner_repo'."
-                  fi
                 fi
               fi
-            done < <(jq -r '.repositories[]?.url // empty' ./composer.json 2>/dev/null | tr -d '\r')
+
+              dep_res_id=$(echo "$dep_faq_url" | grep -oE '[0-9]+/?$' | tr -d '/' || true)
+              if [ -n "$dep_res_id" ] && [[ "$dep_res_id" =~ ^[0-9]+$ ]]; then
+                already_added=false
+                for existing_id in "${REQUIRED_RESOURCE_IDS[@]}"; do
+                  if [ "$existing_id" = "$dep_res_id" ]; then
+                    already_added=true
+                    break
+                  fi
+                done
+                if [ "$already_added" = "false" ]; then
+                  echo "SUCCESS: Resolved requirement '$dep_id' -> XFRM resource_id: $dep_res_id ($dep_faq_url)"
+                  REQUIRED_RESOURCE_IDS+=("$dep_res_id")
+                fi
+              else
+                echo "::warning::Could not resolve XFRM resource_id for requirement '$dep_id' (faq_url: '${dep_faq_url:-<empty>}')."
+              fi
+            done
           fi
 
           # 3e. Build XFRM Resource Tags (Additive + selective removal of 'xenforo 2.3' on XF 2.4+ only add-ons)
@@ -721,9 +741,11 @@ jobs:
             for req_id in "${REQUIRED_RESOURCE_IDS[@]}"; do
               RESOURCE_UPDATE_ARGS+=(-F "custom_fields[requirements][]=$req_id")
             done
-          else
-            echo "Clearing custom_fields[requirements] (no add-on dependencies in composer.json)..."
+          elif [ ${#CV6_DEP_IDS[@]} -eq 0 ]; then
+            echo "Clearing custom_fields[requirements] (standalone add-on with no cv6/* dependencies in addon.json)..."
             RESOURCE_UPDATE_ARGS+=(-F "custom_fields[requirements]=")
+          else
+            echo "::warning::Skipping custom_fields[requirements] update because cv6/* dependencies (${CV6_DEP_IDS[*]}) could not be resolved."
           fi
 
           if [ "$NEW_UPLOAD_COUNT" -gt 0 ]; then
