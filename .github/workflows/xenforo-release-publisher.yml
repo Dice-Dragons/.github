@@ -18,6 +18,16 @@ on:
         required: false
         type: boolean
         default: true
+      news_only:
+        description: "Skip XFRM steps 1-5 and post ONLY the forum news thread (Node 458 / Prefix 612)"
+        required: false
+        type: boolean
+        default: false
+      changelog_from_id:
+        description: "Optional lower-bound version_id (exclusive) for changelog aggregation (e.g. 3000032)"
+        required: false
+        type: string
+        default: ""
     secrets:
       XENFORO_API_KEY:
         required: true
@@ -26,8 +36,13 @@ on:
 
   workflow_dispatch:
     inputs:
+      target_repo:
+        description: "Target repo (e.g. Dice-Dragons/DiceRoller or DiceRoller; empty = current repo)"
+        required: false
+        type: string
+        default: ""
       tag_name:
-        description: "Tag name to test (leave empty for latest release)"
+        description: "Tag name to publish/test (leave empty for latest release)"
         required: false
         type: string
       dry_run:
@@ -35,6 +50,16 @@ on:
         required: true
         type: boolean
         default: true
+      news_only:
+        description: "Skip XFRM steps 1-5 and post ONLY the forum news thread (Node 458 / Prefix 612)"
+        required: false
+        type: boolean
+        default: false
+      changelog_from_id:
+        description: "Optional lower-bound version_id (exclusive) for changelog aggregation (e.g. 3000032)"
+        required: false
+        type: string
+        default: ""
       update_description:
         description: "Update resource description (_docs/readme.bbcode) and custom_fields[german] (_docs/readme.de.bbcode)"
         required: false
@@ -53,11 +78,16 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v7
         with:
+          repository: ${{ inputs.target_repo != '' && (contains(inputs.target_repo, '/') && inputs.target_repo || format('{0}/{1}', github.repository_owner, inputs.target_repo)) || github.repository }}
+          ref: ${{ inputs.target_repo != '' && inputs.tag_name != '' && inputs.tag_name || '' }}
+          token: ${{ inputs.target_repo != '' && secrets.PROFILE_PAT || github.token }}
           fetch-depth: 0
 
       - name: Download Release Asset or Fallback
+        if: ${{ inputs.news_only != true }}
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ inputs.target_repo != '' && secrets.PROFILE_PAT || secrets.GITHUB_TOKEN }}
+          TARGET_REPO: ${{ inputs.target_repo != '' && (contains(inputs.target_repo, '/') && inputs.target_repo || format('{0}/{1}', github.repository_owner, inputs.target_repo)) || github.repository }}
           INPUT_TAG: ${{ inputs.tag_name }}
           EVENT_RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
@@ -68,13 +98,14 @@ jobs:
             TAG_NAME="$EVENT_RELEASE_TAG"
           fi
 
+          echo "Target Repo: ${TARGET_REPO}"
           echo "Target Tag: ${TAG_NAME:-'Latest Release'}"
 
           # Download attached zip assets
           if [ -n "$TAG_NAME" ]; then
-            gh release download "$TAG_NAME" --pattern "*.zip" || true
+            gh release download "$TAG_NAME" -R "$TARGET_REPO" --pattern "*.zip" || true
           else
-            gh release download --pattern "*.zip" || true
+            gh release download -R "$TARGET_REPO" --pattern "*.zip" || true
           fi
 
           ZIP_FILE=$(ls *.zip 2>/dev/null | head -n 1)
@@ -97,9 +128,12 @@ jobs:
         env:
           XF_API_KEY: ${{ secrets.XENFORO_API_KEY }}
           XF_API_USER: ${{ secrets.XENFORO_API_USER_ID }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ inputs.target_repo != '' && secrets.PROFILE_PAT || secrets.GITHUB_TOKEN }}
+          TARGET_REPO: ${{ inputs.target_repo != '' && (contains(inputs.target_repo, '/') && inputs.target_repo || format('{0}/{1}', github.repository_owner, inputs.target_repo)) || github.repository }}
           DRY_RUN: ${{ inputs.dry_run }}
           POST_NEWS: ${{ inputs.post_news }}
+          NEWS_ONLY: ${{ inputs.news_only }}
+          CHANGELOG_FROM_ID: ${{ inputs.changelog_from_id }}
           UPDATE_DESC: ${{ inputs.update_description }}
           EVENT_RELEASE_BODY: ${{ github.event.release.body }}
           EVENT_RELEASE_TAG: ${{ github.event.release.tag_name }}
@@ -149,7 +183,8 @@ jobs:
           fi
 
           # 2. Parse metadata from addon.json
-          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          TARGET_REPO="${TARGET_REPO:-$GITHUB_REPOSITORY}"
+          REPO_NAME="${TARGET_REPO#*/}"
           if [[ "$REPO_NAME" == "zzzInternal" || "$REPO_NAME" == "zzzDD" || "$REPO_NAME" =~ ^zzz || "$REPO_NAME" =~ ^[Ii][Nn][Tt]- ]]; then
             echo "::error::Repository '$REPO_NAME' is a strictly private/internal repository and must never be published publicly."
             exit 1
@@ -219,7 +254,7 @@ jobs:
 
           RELEASE_BODY="$EVENT_RELEASE_BODY"
           if [ -z "$RELEASE_BODY" ] && [ -n "$TAG_NAME" ]; then
-            RELEASE_BODY=$(gh release view "$TAG_NAME" --json body -q .body 2>/dev/null || true)
+            RELEASE_BODY=$(gh release view "$TAG_NAME" -R "$TARGET_REPO" --json body -q .body 2>/dev/null || true)
           fi
 
           SHOULD_POST_NEWS=true
@@ -229,6 +264,10 @@ jobs:
           if echo "$RELEASE_BODY" | grep -q -- "<!-- no-news -->"; then
             echo "Notice: <!-- no-news --> flag detected in release notes. Disabling news thread."
             SHOULD_POST_NEWS=false
+          fi
+          if [ "$NEWS_ONLY" = "true" ]; then
+            echo "Notice: news_only=true enabled — forcing SHOULD_POST_NEWS=true (overriding <!-- no-news --> and live version check) and skipping XFRM Steps 1–5."
+            SHOULD_POST_NEWS=true
           fi
 
           # Helper function to convert version string (e.g. "2.7.1" or "2.7.1 Beta 1") to numeric version ID
@@ -241,9 +280,9 @@ jobs:
 
             # Matches major.minor.patch and optionally any extra text
             if [[ "$ver_str" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)(.*)$ ]]; then
-              local major="${BASH_REMATCH[1]}"
-              local minor="${BASH_REMATCH[2]}"
-              local patch="${BASH_REMATCH[3]}"
+              local major=$((10#${BASH_REMATCH[1]}))
+              local minor=$((10#${BASH_REMATCH[2]}))
+              local patch=$((10#${BASH_REMATCH[3]}))
               local extra="${BASH_REMATCH[4]}"
 
               # Trim whitespace from extra
@@ -253,19 +292,19 @@ jobs:
               if [ -n "$extra" ]; then
                 local extra_lower=$(echo "$extra" | tr '[:upper:]' '[:lower:]')
                 if [[ "$extra_lower" =~ alpha[[:space:]_.-]*([0-9]+)? ]]; then
-                  local build="${BASH_REMATCH[1]:-1}"
-                  state_block=$((10 + build - 1))
+                  local build=$((10#${BASH_REMATCH[1]:-0}))
+                  state_block=$((10 + build))
                 elif [[ "$extra_lower" =~ beta[[:space:]_.-]*([0-9]+)? ]]; then
-                  local build="${BASH_REMATCH[1]:-1}"
-                  state_block=$((30 + build - 1))
+                  local build=$((10#${BASH_REMATCH[1]:-0}))
+                  state_block=$((30 + build))
                 elif [[ "$extra_lower" =~ (rc|release[[:space:]_.-]*candidate)[[:space:]_.-]*([0-9]+)? ]]; then
-                  local build="${BASH_REMATCH[2]:-1}"
-                  state_block=$((50 + build - 1))
+                  local build=$((10#${BASH_REMATCH[2]:-0}))
+                  state_block=$((50 + build))
                 elif [[ "$extra_lower" =~ patch[[:space:]_.-]*([0-9]+)? ]]; then
-                  local build="${BASH_REMATCH[1]:-1}"
+                  local build=$((10#${BASH_REMATCH[1]:-1}))
                   state_block=$((70 + build))
                 elif [[ "$extra_lower" =~ ^\.([0-9]+) ]]; then
-                  local build="${BASH_REMATCH[1]:-1}"
+                  local build=$((10#${BASH_REMATCH[1]:-1}))
                   state_block=$((70 + build))
                 elif [[ "$extra_lower" =~ stable || "$extra_lower" =~ final || "$extra_lower" =~ gold ]]; then
                   state_block=70
@@ -301,7 +340,13 @@ jobs:
           echo "API Key Length:        ${#XF_API_KEY} chars"
           echo "======================================="
 
-          # 3. Locate & Aggregate BBCode Changelog Files between LAST_VERSION_ID and VERSION_ID
+          # 3. Locate & Aggregate BBCode Changelog Files between CHANGELOG_LOWER_BOUND and VERSION_ID
+          CHANGELOG_LOWER_BOUND="$LAST_VERSION_ID"
+          if [ -n "$CHANGELOG_FROM_ID" ] && [[ "$CHANGELOG_FROM_ID" =~ ^[0-9]+$ ]]; then
+            CHANGELOG_LOWER_BOUND="$CHANGELOG_FROM_ID"
+            echo "Notice: Using explicit changelog_from_id=${CHANGELOG_LOWER_BOUND} as lower bound for changelog aggregation."
+          fi
+
           MESSAGE_CONTENT=""
           FOUND_FILES=()
 
@@ -309,7 +354,7 @@ jobs:
             for f in $(ls ./_docs/changelog.*.bbcode 2>/dev/null | sort -V); do
               FILE_VID=$(echo "$f" | grep -oE '[0-9]+' | head -n 1 || true)
               if [ -n "$FILE_VID" ] && [[ "$FILE_VID" =~ ^[0-9]+$ ]]; then
-                if [ "$FILE_VID" -gt "$LAST_VERSION_ID" ] && [ "$FILE_VID" -le "$VERSION_ID" ]; then
+                if [ "$FILE_VID" -gt "$CHANGELOG_LOWER_BOUND" ] && [ "$FILE_VID" -le "$VERSION_ID" ]; then
                   FOUND_FILES+=("$f")
                 fi
               fi
@@ -317,7 +362,7 @@ jobs:
           fi
 
           if [ ${#FOUND_FILES[@]} -gt 0 ]; then
-            echo "SUCCESS: Aggregating ${#FOUND_FILES[@]} changelog file(s) (between live ID ${LAST_VERSION_ID} and release ID ${VERSION_ID}):"
+            echo "SUCCESS: Aggregating ${#FOUND_FILES[@]} changelog file(s) (between lower bound ID ${CHANGELOG_LOWER_BOUND} and release ID ${VERSION_ID}):"
             for file in "${FOUND_FILES[@]}"; do
               echo "  + $file"
               if [ -n "$MESSAGE_CONTENT" ]; then
@@ -326,7 +371,7 @@ jobs:
               MESSAGE_CONTENT="${MESSAGE_CONTENT}$(cat "$file")"
             done
           else
-            echo "Notice: No changelogs found in range (${LAST_VERSION_ID} < VID <= ${VERSION_ID}). Using single file fallback..."
+            echo "Notice: No changelogs found in range (${CHANGELOG_LOWER_BOUND} < VID <= ${VERSION_ID}). Using single file fallback..."
             if [ -f "./_docs/changelog.${VERSION_ID}.bbcode" ]; then
               MESSAGE_CONTENT=$(cat "./_docs/changelog.${VERSION_ID}.bbcode")
             elif [ -f "./_docs/changelog.${VERSION_STRING}.bbcode" ]; then
@@ -598,6 +643,8 @@ jobs:
               echo ""
             fi
             echo "Post News Thread:       $SHOULD_POST_NEWS"
+            echo "News Only Mode:         ${NEWS_ONLY:-false}"
+            echo "Changelog Lower Bound:  $CHANGELOG_LOWER_BOUND"
             echo "News Forum Node:        458 (Prefix: 612)"
             echo "News Title:             $NEWS_TITLE"
             echo "==========================="
@@ -605,6 +652,9 @@ jobs:
           fi
 
           # 4. XenForo API Execution
+          if [ "$NEWS_ONLY" = "true" ]; then
+            echo "Notice: news_only=true — skipping Steps 1–5 (XFRM version, changelog update, screenshots, resource details)."
+          else
           NEW_UPLOAD_COUNT=0
           FINAL_ATT_IDS=()
 
@@ -795,6 +845,7 @@ jobs:
               echo "::warning::Resource update response: $UPDATE_RES"
             fi
           fi
+          fi # end of non-news_only Steps 1-5
 
           # Step 6: Post News Thread to Forum (Node 458, Prefix 612)
           if [ "$SHOULD_POST_NEWS" = "true" ]; then
