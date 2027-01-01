@@ -164,6 +164,28 @@
         "tier": "rpg-suite",
         "published": true
     },
+    "cv6/Hanse": {
+        "addon_id": "cv6/Hanse",
+        "repo": "Hanse",
+        "title": "[DD] Hanse Storefront",
+        "version_id": 1000010,
+        "version_string": "1.0.0 Alpha 1",
+        "faq_url": "",
+        "support_url": "https://forum.dice-dragons.de/",
+        "tier": "standalone",
+        "published": false
+    },
+    "cv6/Hanse-Import": {
+        "addon_id": "cv6/Hanse-Import",
+        "repo": "Hanse-Import",
+        "title": "[DD] Hanse Importer",
+        "version_id": 1000031,
+        "version_string": "1.0.0 Beta 1",
+        "faq_url": "https://forum.dice-dragons.de/downloads/",
+        "support_url": "https://forum.dice-dragons.de/forum/",
+        "tier": "free",
+        "published": false
+    },
     "cv6/IconsGame": {
         "addon_id": "cv6/IconsGame",
         "repo": "IconsGame",
@@ -360,17 +382,6 @@
         "faq_url": "https://forum.dice-dragons.de/downloads/",
         "support_url": "https://forum.dice-dragons.de/forum/",
         "tier": "rpg-suite-plus",
-        "published": false
-    },
-    "cv6/Shop": {
-        "addon_id": "cv6/Shop",
-        "repo": "Shop",
-        "title": "[DD] 3D Print Shop & Digital Goods",
-        "version_id": 1000010,
-        "version_string": "1.0.0 Alpha 1",
-        "faq_url": "",
-        "support_url": "https://forum.dice-dragons.de/",
-        "tier": "standalone",
         "published": false
     },
     "cv6/SocialPoster": {
