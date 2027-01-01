@@ -237,21 +237,8 @@ jobs:
             esac
           fi
 
-          # Map dd-tier to XFRM custom field 'edition' select values (free|premium|rpg|rpgplus)
-          case "$DD_TIER" in
-            premium)
-              EDITION_FIELD_VALUE="premium"
-              ;;
-            rpg-suite)
-              EDITION_FIELD_VALUE="rpg"
-              ;;
-            rpg-suite-plus)
-              EDITION_FIELD_VALUE="rpgplus"
-              ;;
-            *)
-              EDITION_FIELD_VALUE="free"
-              ;;
-          esac
+          # Strip hyphens from dd-tier for XFRM custom field 'edition' (free|premium|rpgsuite|rpgsuiteplus)
+          EDITION_FIELD_VALUE="${DD_TIER//-/}"
 
           TITLE="Version ${VERSION_STRING}"
 
