@@ -222,7 +222,7 @@ jobs:
           fi
           if [ -z "$DD_TIER" ]; then
             case "$REPO_NAME" in
-              EasyWidgets|UserSelfDelete|AvatarStyles|ResourceGallery)
+              EasyWidgets|UserSelfDelete|AvatarStyles|ResourceGallery|Resource-Gallery)
                 DD_TIER="premium"
                 ;;
               RPG|DiceRoller|Handout)
@@ -236,6 +236,22 @@ jobs:
                 ;;
             esac
           fi
+
+          # Map dd-tier to XFRM custom field 'edition' select values (free|premium|rpg|rpgplus)
+          case "$DD_TIER" in
+            premium)
+              EDITION_FIELD_VALUE="premium"
+              ;;
+            rpg-suite)
+              EDITION_FIELD_VALUE="rpg"
+              ;;
+            rpg-suite-plus)
+              EDITION_FIELD_VALUE="rpgplus"
+              ;;
+            *)
+              EDITION_FIELD_VALUE="free"
+              ;;
+          esac
 
           TITLE="Version ${VERSION_STRING}"
 
@@ -627,6 +643,7 @@ jobs:
             echo "Aggregated Files:       ${#FOUND_FILES[@]}"
             echo "Description File (EN):  ${README_FILE:-none}"
             echo "Custom Field [german]:  ${README_DE_FILE:-none}"
+            echo "Custom Field [edition]: ${EDITION_FIELD_VALUE}"
             echo "Custom Field [xfUrl]:   ${XFCOM_URL:-none}"
             echo "Requirements IDs:       ${REQUIRED_RESOURCE_IDS[*]:-none}"
             echo "XFRM Add Tags:          ${ADD_TAGS[*]:-none}"
@@ -787,6 +804,11 @@ jobs:
           if [ -n "$README_DE_FILE" ]; then
             echo "Adding German resource description from '$README_DE_FILE' to custom_fields[german]..."
             RESOURCE_UPDATE_ARGS+=(-F "custom_fields[german]=<${README_DE_FILE}")
+          fi
+
+          if [ -n "$EDITION_FIELD_VALUE" ]; then
+            echo "Syncing add-on edition '${EDITION_FIELD_VALUE}' (tier: ${DD_TIER}) to custom_fields[edition]..."
+            RESOURCE_UPDATE_ARGS+=(-F "custom_fields[edition]=${EDITION_FIELD_VALUE}")
           fi
 
           if [ -n "$XFCOM_URL" ]; then
