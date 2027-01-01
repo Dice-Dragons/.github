@@ -1,0 +1,41 @@
+name: "Sync Repository Metadata"
+
+on:
+  schedule:
+    - cron: "30 4 * * *" # Daily at 04:30 UTC
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (log planned changes without writing to GitHub)"
+        required: true
+        type: boolean
+        default: true
+      target_repo:
+        description: "Optional single repo name (e.g. DiceRoller; leave empty for all active add-ons)"
+        required: false
+        type: string
+        default: ""
+
+jobs:
+  sync-metadata:
+    name: "Sync Repo Homepage, Description & Topics"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: Setup PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          coverage: none
+          extensions: json, curl, mbstring
+
+      - name: Run Repository Metadata Sync
+        env:
+          GH_TOKEN: ${{ secrets.PROFILE_PAT }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+          TARGET_REPO: ${{ github.event_name == 'workflow_dispatch' && inputs.target_repo || '' }}
+        run: |
+          php scripts/sync-repo-metadata.php
