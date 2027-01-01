@@ -69,6 +69,7 @@ $defaultTierMap = [
     'BattleMaps' => 'rpg-suite-plus',
     'CharEdit' => 'rpg-suite-plus',
     'SceneBoard' => 'rpg-suite-plus',
+    'Shop' => 'standalone',
 ];
 
 if ($targetRepo !== '') {
@@ -263,6 +264,8 @@ function buildDesiredTopics(string $repoName, array $addonJson, ?array $composer
 
     if ($tier === 'premium') {
         $topics[] = 'premium';
+    } elseif ($tier === 'standalone') {
+        $topics[] = 'commercial';
     } elseif ($tier === 'rpg-suite') {
         $topics[] = 'rpg';
         $topics[] = 'rpg-suite';

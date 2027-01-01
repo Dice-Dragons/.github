@@ -231,13 +231,16 @@ jobs:
               BattleMaps|CharEdit|SceneBoard)
                 DD_TIER="rpg-suite-plus"
                 ;;
+              Shop)
+                DD_TIER="standalone"
+                ;;
               *)
                 DD_TIER="free"
                 ;;
             esac
           fi
 
-          # Strip hyphens from dd-tier for XFRM custom field 'edition' (free|premium|rpgsuite|rpgsuiteplus)
+          # Strip hyphens from dd-tier for XFRM custom field 'edition' (free|premium|rpgsuite|rpgsuiteplus|standalone)
           EDITION_FIELD_VALUE="${DD_TIER//-/}"
 
           TITLE="Version ${VERSION_STRING}"
@@ -548,6 +551,9 @@ jobs:
               add_desired_tag "rpg"
               add_desired_tag "rpg suite"
               add_desired_tag "rpg suite plus"
+              ;;
+            standalone)
+              add_desired_tag "commercial"
               ;;
           esac
 
@@ -872,6 +878,12 @@ jobs:
                 NEWS_INTRO_EN="A new version of [URL='${FAQ_URL}'][B]${ADDON_NAME}[/B][/URL] (part of [B][DD] RPG Suite Plus[/B]) is now available in the [URL='${FAQ_URL}']Resource Manager[/URL] (commercial Plus module – not available as a free download)."
                 NEWS_INTRO_DE="Eine neue Version von [URL='${FAQ_URL}'][B]${ADDON_NAME}[/B][/URL] (Teil der [B][DD] RPG Suite Plus[/B]) ist ab sofort im [URL='${FAQ_URL}']Ressourcen-Bereich[/URL] verfügbar (kostenpflichtiges Plus-Modul – kein kostenloser Download)."
                 EDITION_LABEL="[DD] RPG Suite Plus (Commercial / Kostenpflichtig)"
+                RESOURCE_LINK_LABEL="Resource Overview / Ressourcen-Übersicht"
+                ;;
+              standalone)
+                NEWS_INTRO_EN="A new version of the commercial [B]Standalone Add-on[/B] [URL='${FAQ_URL}'][B]${ADDON_NAME}[/B][/URL] is now available in the [URL='${FAQ_URL}']Resource Manager[/URL] (commercial single-license release, also included in All In! – not available as a free download)."
+                NEWS_INTRO_DE="Eine neue Version des kostenpflichtigen [B]Einzel-Add-ons[/B] [URL='${FAQ_URL}'][B]${ADDON_NAME}[/B][/URL] ist ab sofort im [URL='${FAQ_URL}']Ressourcen-Bereich[/URL] verfügbar (kostenpflichtige Einzellizenz, auch in All In! enthalten – kein kostenloser Download)."
+                EDITION_LABEL="Standalone Commercial Add-on / Einzellizenz"
                 RESOURCE_LINK_LABEL="Resource Overview / Ressourcen-Übersicht"
                 ;;
               rpg-suite)

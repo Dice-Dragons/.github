@@ -63,12 +63,14 @@ $defaultTierMap = [
     'BattleMaps' => 'rpg-suite-plus',
     'CharEdit' => 'rpg-suite-plus',
     'SceneBoard' => 'rpg-suite-plus',
+    'Shop' => 'standalone',
 ];
 
 function formatDashboardTier(string $tier, string $lang): string
 {
     return match ($tier) {
         'premium' => '**Premium**',
+        'standalone' => $lang === 'de' ? '**Einzellizenz (Standalone)**' : '**Standalone (Commercial)**',
         'rpg-suite-plus' => '**RPG Suite Plus**',
         'rpg-suite' => $lang === 'de' ? 'RPG Suite (Kostenlos)' : 'RPG Suite (Free)',
         default => $lang === 'de' ? 'Kostenlos' : 'Free',
