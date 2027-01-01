@@ -31,7 +31,7 @@ Die **[DD] RPG Suite (`cv6/RPG`)** bildet die zentrale Plattform für Tabletop- 
 
 ## 📊 Live Suite-Dashboard
 
-Übersicht aller 27 aktiven Add-ons der Suite:
+Übersicht aller 30 aktiven Add-ons der Suite:
 
 | Add-on | Edition | Version | Abhängigkeiten | Support |
 | :--- | :--- | :--- | :--- | :--- |
@@ -43,8 +43,10 @@ Die **[DD] RPG Suite (`cv6/RPG`)** bildet die zentrale Plattform für Tabletop- 
 | **[DD] Bump** | Kostenlos | `1.0.0` | `-` | [Forum](https://forum.dice-dragons.de/forum/bump/) |
 | **[DD] Character Database** | **RPG Suite Plus** | `1.2.0 Release Candidate 9` | `^1.6.4 + CustomFields, RPG` | [Forum](https://forum.dice-dragons.de/forum/character/) |
 | **[DD] Custom Fields Extension** | Kostenlos | `1.9.0` | `^1.7.0` | [Forum](https://forum.dice-dragons.de/forum/custom-fields/) |
+| **[DD] Development Tools** | Kostenlos | `1.0.0 Release Candidate` | `-` | [Forum](https://forum.dice-dragons.de/forum/dev-tools/) |
 | **[DD] Dice Roller** | RPG Suite (Kostenlos) | `3.0.0 Release Candidate 2` | `^1.8.0 + RPG` | [Forum](https://forum.dice-dragons.de/forum/dice-roller/) |
 | **[DD] Discord Hook Enhancements** | Kostenlos | `1.0.0` | `-` | - |
+| **[DD] Easy Widget Editor** | **Premium** | `1.0.0 Beta 2` | `^1.8.0` | [Forum](https://forum.dice-dragons.de/forum/easy-widgets/) |
 | **[DD] Font Manager** | Kostenlos | `1.0.0` | `^1.7.0` | [Forum](https://forum.dice-dragons.de/forum/font-manager/) |
 | **[DD] Footer Designer** | Kostenlos | `1.0.0 Beta` | `^1.8.0` | [Forum](https://forum.dice-dragons.de/forum/footer-designer/) |
 | **[DD] Game Icons** | Kostenlos | `1.0.0 Beta 2` | `^1.6.3` | [Forum](https://forum.dice-dragons.de/forum/icon-interfaces/) |
@@ -62,6 +64,7 @@ Die **[DD] RPG Suite (`cv6/RPG`)** bildet die zentrale Plattform für Tabletop- 
 | **[DD] Resource Gallery** | **Premium** | `1.1.0 Release Candidate 3` | `^1.8.0 + CustomFields, XFRM` | [Forum](https://forum.dice-dragons.de/forum/resource-gallery/) |
 | **[DD] Social Poster** | Kostenlos | `1.0.0 Beta 2` | `^1.8.0` | [Forum](https://forum.dice-dragons.de/forum/social-poster/) |
 | **[DD] Timeline** | Kostenlos | `1.0.1` | `^1.6.3` | [Forum](https://forum.dice-dragons.de/forum/) |
+| **[DD] User Self Delete** | **Premium** | `1.0.0 Beta 2` | `^1.6.4` | [Forum](https://forum.dice-dragons.de/forum/user-self-delete/) |
 
 
 ---

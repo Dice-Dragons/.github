@@ -31,7 +31,7 @@ This organization hosts and maintains the official XenForo 2.3+ add-on suite dev
 
 ## 📊 Live Suite Dashboard
 
-Overview of all 27 active add-ons in the suite:
+Overview of all 30 active add-ons in the suite:
 
 | Add-on | Edition | Version | Dependencies | Support |
 | :--- | :--- | :--- | :--- | :--- |
@@ -43,8 +43,10 @@ Overview of all 27 active add-ons in the suite:
 | **[DD] Bump** | Free | `1.0.0` | `-` | [Forum](https://forum.dice-dragons.de/forum/bump/) |
 | **[DD] Character Database** | **RPG Suite Plus** | `1.2.0 Release Candidate 9` | `^1.6.4 + CustomFields, RPG` | [Forum](https://forum.dice-dragons.de/forum/character/) |
 | **[DD] Custom Fields Extension** | Free | `1.9.0` | `^1.7.0` | [Forum](https://forum.dice-dragons.de/forum/custom-fields/) |
+| **[DD] Development Tools** | Free | `1.0.0 Release Candidate` | `-` | [Forum](https://forum.dice-dragons.de/forum/dev-tools/) |
 | **[DD] Dice Roller** | RPG Suite (Free) | `3.0.0 Release Candidate 2` | `^1.8.0 + RPG` | [Forum](https://forum.dice-dragons.de/forum/dice-roller/) |
 | **[DD] Discord Hook Enhancements** | Free | `1.0.0` | `-` | - |
+| **[DD] Easy Widget Editor** | **Premium** | `1.0.0 Beta 2` | `^1.8.0` | [Forum](https://forum.dice-dragons.de/forum/easy-widgets/) |
 | **[DD] Font Manager** | Free | `1.0.0` | `^1.7.0` | [Forum](https://forum.dice-dragons.de/forum/font-manager/) |
 | **[DD] Footer Designer** | Free | `1.0.0 Beta` | `^1.8.0` | [Forum](https://forum.dice-dragons.de/forum/footer-designer/) |
 | **[DD] Game Icons** | Free | `1.0.0 Beta 2` | `^1.6.3` | [Forum](https://forum.dice-dragons.de/forum/icon-interfaces/) |
@@ -62,6 +64,7 @@ Overview of all 27 active add-ons in the suite:
 | **[DD] Resource Gallery** | **Premium** | `1.1.0 Release Candidate 3` | `^1.8.0 + CustomFields, XFRM` | [Forum](https://forum.dice-dragons.de/forum/resource-gallery/) |
 | **[DD] Social Poster** | Free | `1.0.0 Beta 2` | `^1.8.0` | [Forum](https://forum.dice-dragons.de/forum/social-poster/) |
 | **[DD] Timeline** | Free | `1.0.1` | `^1.6.3` | [Forum](https://forum.dice-dragons.de/forum/) |
+| **[DD] User Self Delete** | **Premium** | `1.0.0 Beta 2` | `^1.6.4` | [Forum](https://forum.dice-dragons.de/forum/user-self-delete/) |
 
 
 ---

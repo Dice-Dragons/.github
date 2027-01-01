@@ -80,12 +80,12 @@
         "addon_id": "cv6/DevTools",
         "repo": "DevTools",
         "title": "[DD] Development Tools",
-        "version_id": 1000021,
-        "version_string": "1.0.0 Alpha 11",
-        "faq_url": "",
-        "support_url": "",
+        "version_id": 1000050,
+        "version_string": "1.0.0 Release Candidate",
+        "faq_url": "https://forum.dice-dragons.de/downloads/development-tools.192/",
+        "support_url": "https://forum.dice-dragons.de/forum/dev-tools/",
         "tier": "free",
-        "published": false
+        "published": true
     },
     "cv6/DiceRoller": {
         "addon_id": "cv6/DiceRoller",
@@ -118,7 +118,7 @@
         "faq_url": "https://forum.dice-dragons.de/downloads/easy-widget-manager.196/",
         "support_url": "https://forum.dice-dragons.de/forum/easy-widgets/",
         "tier": "premium",
-        "published": false
+        "published": true
     },
     "cv6/FAQ": {
         "addon_id": "cv6/FAQ",
@@ -370,7 +370,7 @@
         "version_string": "1.0.0 Alpha 1",
         "faq_url": "",
         "support_url": "https://forum.dice-dragons.de/",
-        "tier": "free",
+        "tier": "standalone",
         "published": false
     },
     "cv6/SocialPoster": {
@@ -415,6 +415,6 @@
         "faq_url": "https://forum.dice-dragons.de/downloads/user-self-delete.181/",
         "support_url": "https://forum.dice-dragons.de/forum/user-self-delete/",
         "tier": "premium",
-        "published": false
+        "published": true
     }
 }
